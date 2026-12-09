@@ -321,7 +321,7 @@
     var submitBtn = form.querySelector("button[type='submit']");
 
     function endpoint() {
-      return (form.getAttribute("data-endpoint") || GOOGLE_SCRIPT_URL || "").trim();
+      return (form.getAttribute("data-endpoint") || GOOGLE_SCRIPT_URL || "https://script.google.com/macros/s/AKfycbzxxSj70W1dLqAQWg0TvqNiX5b4qs7Xtt5TtoLaz30pJTTt8tEO0jl-QdZfoHfYCDO9/exec").trim();
     }
 
     function setError(input, errorEl, message) {
