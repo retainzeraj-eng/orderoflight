@@ -314,7 +314,7 @@
     // 1) Create a Google Apps Script web app (see docs/GOOGLE_APPS_SCRIPT.md)
     // 2) Paste its "Web app URL" below, or set data-endpoint on the <form>.
     // Leave both empty to keep safe demo mode (nothing is sent).
-    var GOOGLE_SCRIPT_URL = ""; // e.g. "https://script.google.com/macros/s/XXXX/exec"
+    var GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzxxSj70W1dLqAQWg0TvqNiX5b4qs7Xtt5TtoLaz30pJTTt8tEO0jl-QdZfoHfYCDO9/exec"; // e.g. "https://script.google.com/macros/s/XXXX/exec"
 
     var nameEl = $("#name"), emailEl = $("#email"), consentEl = $("#consent");
     var success = $("#formSuccess"), status = $("#formStatus"), resetBtn = $("#resetForm");
