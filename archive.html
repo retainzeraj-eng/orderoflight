@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Archive — ILLUMINATI</title>
+<meta name="description" content="Dispatches from the Order of the Light: essays, lectures, and records on power, capital, coordination, and the long view." />
+<meta name="theme-color" content="#04050a" />
+<meta property="og:title" content="Archive — ILLUMINATI" />
+<meta property="og:description" content="Essays, lectures, and records. The written residue of the Order's thinking." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/styles.css" />
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("illum-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "ivory" : "obsidian";
+    document.documentElement.setAttribute("data-theme", t);
+    document.documentElement.classList.add("js");
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="scroll-progress" aria-hidden="true"><span id="progressBar"></span></div>
+<div class="veil grain" aria-hidden="true"></div>
+<div class="veil scanlines" aria-hidden="true"></div>
+<canvas id="field" aria-hidden="true"></canvas>
+
+<!-- ============ sprite ============ -->
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-emblem" viewBox="0 0 200 200">
+    <defs>
+      <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" style="stop-color:var(--gold-2)"/><stop offset=".45" style="stop-color:var(--gold)"/><stop offset="1" style="stop-color:var(--gold-3)"/>
+      </linearGradient>
+      <radialGradient id="g-eye" cx=".5" cy=".42" r=".62">
+        <stop offset="0" style="stop-color:var(--gold-2)"/><stop offset=".55" style="stop-color:var(--gold)"/><stop offset="1" style="stop-color:var(--gold-3)"/>
+      </radialGradient>
+    </defs>
+
+    <!-- seal rings -->
+    <circle cx="100" cy="100" r="94" fill="none" stroke="url(#g-gold)" stroke-opacity=".3" stroke-width=".8"/>
+    <circle cx="100" cy="100" r="86" fill="none" stroke="url(#g-gold)" stroke-opacity=".6" stroke-width="1.1" stroke-dasharray="2 7"/>
+    <circle cx="100" cy="100" r="70" fill="none" stroke="url(#g-gold)" stroke-opacity=".16" stroke-width=".8"/>
+
+    <!-- rays of the capstone -->
+    <g stroke="url(#g-gold)" stroke-opacity=".42" stroke-width="1.2" stroke-linecap="round">
+      <path d="M100 42V24"/>
+      <path d="M84 46 76 30"/>
+      <path d="M116 46l8-16"/>
+      <path d="M70 54 58 42"/>
+      <path d="M130 54l12-12"/>
+    </g>
+
+    <!-- ancient pyramid -->
+    <path d="M100 54 176 168H24Z" fill="url(#g-gold)" fill-opacity=".045" stroke="url(#g-gold)" stroke-width="2.2" stroke-linejoin="round"/>
+
+    <!-- floating capstone, brighter than the body -->
+    <path d="M100 54 114 78H86Z" fill="url(#g-gold)" fill-opacity=".24" stroke="url(#g-gold)" stroke-width="1.2" stroke-linejoin="round"/>
+
+    <!-- masonry courses -->
+    <g stroke="url(#g-gold)" stroke-opacity=".4" stroke-width=".9" stroke-linecap="round">
+      <path d="M51 128h98"/>
+      <path d="M39 146h122"/>
+      <path d="M29 160h142"/>
+      <path d="M78 128v18M122 128v18"/>
+      <path d="M64 146v14M136 146v14"/>
+      <path d="M84 160v8M116 160v8"/>
+    </g>
+
+    <!-- eye of the order, carved into the face -->
+    <path d="M70 104Q100 82 130 104Q100 126 70 104Z" fill="url(#g-gold)" fill-opacity=".12" stroke="url(#g-gold)" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M75 103Q100 87 125 103" fill="none" stroke="url(#g-gold)" stroke-opacity=".75" stroke-width=".9"/>
+    <circle cx="100" cy="104" r="11.5" fill="url(#g-eye)"/>
+    <circle cx="100" cy="104" r="5" style="fill:var(--bg)"/>
+    <circle cx="96" cy="99.5" r="1.9" fill="#fff8e0" fill-opacity=".9"/>
+    <g stroke="url(#g-gold)" stroke-opacity=".45" stroke-width=".9" stroke-linecap="round">
+      <path d="M82 118l-2 7"/>
+      <path d="M100 120v8"/>
+      <path d="M118 118l2 7"/>
+    </g>
+
+    <!-- axis marks -->
+    <circle cx="100" cy="13" r="2.2" fill="url(#g-gold)"/>
+    <circle cx="185" cy="100" r="1.8" fill="url(#g-gold)" fill-opacity=".8"/>
+    <circle cx="15" cy="100" r="1.8" fill="url(#g-gold)" fill-opacity=".8"/>
+  </symbol>
+  <symbol id="i-pyramid" viewBox="0 0 48 48">
+    <path d="M24 6 42 40H6Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M24 6v34M24 24 6 40M24 24l18 16" fill="none" stroke="currentColor" stroke-width=".9" stroke-opacity=".55"/>
+  </symbol>
+  <symbol id="i-eye" viewBox="0 0 48 48">
+    <path d="M4 24s7.6-11 20-11 20 11 20 11-7.6 11-20 11S4 24 4 24Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <circle cx="24" cy="24" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <circle cx="24" cy="24" r="2" fill="currentColor"/>
+    <path d="M24 5v5M24 38v5M6 24H2M46 24h-4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-light" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <path d="M24 3v7M24 38v7M3 24h7M38 24h7M9.2 9.2l5 5M33.8 33.8l5 5M38.8 9.2l-5 5M14.2 33.8l-5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-circle" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <circle cx="24" cy="24" r="12.5" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity=".6" stroke-dasharray="3 4"/>
+    <circle cx="24" cy="24" r="3.2" fill="currentColor"/>
+    <path d="M24 5v6M24 37v6" stroke="currentColor" stroke-width="1" stroke-opacity=".6"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24">
+    <path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24">
+    <path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.3 8.3 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<!-- ============ header ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="shell header__inner">
+    <a class="brand" href="index.html" aria-label="Illuminati — home">
+      <svg class="brand__mark" aria-hidden="true"><use href="#i-emblem"/></svg>
+      <span class="brand__type">
+        <span class="brand__name">Illuminati</span>
+        <span class="brand__tag">Order of the Light</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" id="siteNav" aria-label="Primary">
+      <ul class="nav-list">
+        <li><a href="index.html#premise">The Order</a></li>
+        <li class="has-menu">
+          <button class="menu-trigger" aria-expanded="false" aria-controls="menu-doctrine">Doctrine <span class="caret" aria-hidden="true"></span></button>
+          <ul class="menu" id="menu-doctrine">
+            <li><a href="beliefs.html#pillars"><span>The Four Pillars</span><small>Symbols &amp; meaning</small></a></li>
+            <li><a href="beliefs.html#tenets"><span>The Tenets</span><small>Four working principles</small></a></li>
+            <li><a href="beliefs.html#symbols"><span>Marks of the Order</span><small>Pyramid · Eye · Light · Circle</small></a></li>
+            <li><a href="archive.html#testament"><span>The Testament</span><small>Founding documents</small></a></li>
+          </ul>
+        </li>
+        <li class="has-menu">
+          <button class="menu-trigger" aria-expanded="false" aria-controls="menu-archive">Archive <span class="caret" aria-hidden="true"></span></button>
+          <ul class="menu" id="menu-archive">
+            <li><a href="archive.html"><span>Dispatches</span><small>Essays, lectures, records</small></a></li>
+            <li><a href="archive.html#testament"><span>The Testament</span><small>Founding documents</small></a></li>
+            <li><a href="index.html#artifact"><span>The Talisman</span><small>Objects of the order</small></a></li>
+          </ul>
+        </li>
+        <li><a href="index.html#voices">Voices</a></li>
+        <li><a href="join.html">Contact</a></li>
+      </ul>
+      <a class="btn btn--ghost nav-cta" href="join.html">Request Access</a>
+    </nav>
+
+    <div class="header__tools">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to ivory theme" title="Ivory theme">
+        <svg class="i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        <svg class="i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">
+        <span class="nav-toggle__bars" aria-hidden="true"><i></i><i></i></span>
+        <span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ page hero ============ -->
+  <section class="page-hero" aria-labelledby="pageTitle">
+    <div class="page-hero__aura" aria-hidden="true"></div>
+    <div class="shell page-hero__inner">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="index.html">Order</a> <span aria-hidden="true">/</span> <span aria-current="page">Archive</span>
+      </nav>
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Archive · Public reading room</p>
+      <h1 id="pageTitle" class="display">The <em>written residue.</em></h1>
+      <p class="lede">
+        The Order is judged by what it publishes, not by what it whispers. These are the essays,
+        lectures, and records we are willing to sign our name to.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ dispatches ============ -->
+  <section class="section section--tight" id="dispatches" aria-labelledby="dispatchesTitle">
+    <div class="shell">
+      <header class="section-head section-head--split" data-reveal>
+        <div>
+          <p class="section-index">01 — Dispatches</p>
+          <h2 id="dispatchesTitle" class="display display--md">Selected <em>dispatches.</em></h2>
+        </div>
+        <p class="section-sub"><span data-filter-count>9</span> documents shown. Filter by form; none of them are behind a wall.</p>
+      </header>
+
+      <div class="filters" id="filters" role="group" aria-label="Filter dispatches by form">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="essay" aria-pressed="false">Essays</button>
+        <button type="button" data-filter="lecture" aria-pressed="false">Lectures</button>
+        <button type="button" data-filter="record" aria-pressed="false">Records</button>
+        <button type="button" data-filter="letter" aria-pressed="false">Letters</button>
+      </div>
+
+      <div class="dispatch-grid">
+        <a class="dispatch dispatch--featured" href="#testament" data-tag="essay" data-reveal>
+          <span class="dispatch__tag">Essay</span>
+          <h3>The Pendulum of Power</h3>
+          <p>Why every centralised age is followed by a distributed one, and how to position yourself on the correct side of the swing. A long argument in three movements: concentration, correction, and the quiet decade in between.</p>
+          <span class="dispatch__meta">MMXXVI · 12 min read</span>
+        </a>
+        <a class="dispatch" href="#testament" data-tag="lecture" data-reveal style="--d: 80ms">
+          <span class="dispatch__tag">Lecture</span>
+          <h3>Capital as Infrastructure</h3>
+          <p>Money behaves like roads: it determines where everything else is allowed to go.</p>
+          <span class="dispatch__meta">MMXXV · 28 min</span>
+        </a>
+        <a class="dispatch" href="#testament" data-tag="record" data-reveal style="--d: 160ms">
+          <span class="dispatch__tag">Record</span>
+          <h3>The Globalist Agenda</h3>
+          <p>An honest accounting of what coordination across borders has delivered, and what it has cost.</p>
+          <span class="dispatch__meta">MMXXV · 9 min read</span>
+        </a>
+        <a class="dispatch" href="#testament" data-tag="essay" data-reveal>
+          <span class="dispatch__tag">Essay</span>
+          <h3>Against the Cathedral</h3>
+          <p>On why institutions built to last forever usually stop being useful long before they stop existing.</p>
+          <span class="dispatch__meta">MMXXIV · 17 min read</span>
+        </a>
+        <a class="dispatch" href="#testament" data-tag="letter" data-reveal style="--d: 80ms">
+          <span class="dispatch__tag">Letter</span>
+          <h3>To a Member Leaving</h3>
+          <p>A farewell note on the only two ways to leave an order: cleanly, or as a cautionary tale.</p>
+          <span class="dispatch__meta">MMXXIV · 4 min read</span>
+        </a>
+        <a class="dispatch" href="#testament" data-tag="lecture" data-reveal style="--d: 160ms">
+          <span class="dispatch__tag">Lecture</span>
+          <h3>Reading the Room</h3>
+          <p>Vigilance as a teachable skill: what to watch, what to ignore, and when to say nothing.</p>
+          <span class="dispatch__meta">MMXXIII · 41 min</span>
+        </a>
+        <a class="dispatch" href="#testament" data-tag="record" data-reveal>
+          <span class="dispatch__tag">Record</span>
+          <h3>Ninth Chamber, Minutes 004</h3>
+          <p>The unredacted minutes of the meeting in which the Order declined to endorse a war.</p>
+          <span class="dispatch__meta">MMXXIII · 6 min read</span>
+        </a>
+        <a class="dispatch" href="#testament" data-tag="essay" data-reveal style="--d: 80ms">
+          <span class="dispatch__tag">Essay</span>
+          <h3>The Cost of Certainty</h3>
+          <p>Conviction is cheap to manufacture and expensive to hold. A defence of doubt as a civic virtue.</p>
+          <span class="dispatch__meta">MMXXII · 11 min read</span>
+        </a>
+        <a class="dispatch" href="#testament" data-tag="letter" data-reveal style="--d: 160ms">
+          <span class="dispatch__tag">Letter</span>
+          <h3>Instructions for an Heir</h3>
+          <p>What to do with a fortune you did not earn, written by someone who did not earn it either.</p>
+          <span class="dispatch__meta">MMXXI · 5 min read</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ testament ============ -->
+  <section class="section" id="testament" aria-labelledby="testamentTitle">
+    <div class="shell grid-2">
+      <div class="premise__aside" data-reveal>
+        <p class="section-index">02 — The Testament</p>
+        <h2 id="testamentTitle" class="display display--md">Founding <em>documents.</em></h2>
+      </div>
+      <div class="premise__body" data-reveal style="--d: 90ms">
+        <p class="lede lede--tight">
+          Three documents survive from the reconstitution. They are short, imperfect, and still
+          in force. Members are expected to have read all three before their first session.
+        </p>
+        <ul class="spec-list">
+          <li><span>Instrument I</span><span>Charter of the Ninth Chamber · 1776 / 2026</span></li>
+          <li><span>Instrument II</span><span>On the Disposal of Advantage · 2019</span></li>
+          <li><span>Instrument III</span><span>Rules for Leaving · 2023</span></li>
+        </ul>
+        <p>
+          The archive is deliberately incomplete. Documents concerning living persons are sealed
+          for fifty years; anything that would expose a member to retaliation stays closed until
+          the risk has passed. What remains is nonetheless a working record, not a monument.
+        </p>
+        <p>
+          Requests for access to sealed material are reviewed twice yearly. The Order does not
+          promise to grant them, and does not charge for asking.
+        </p>
+        <div class="signature">
+          <span class="signature__line" aria-hidden="true"></span>
+          <div>
+            <p class="signature__name">The Archivist</p>
+            <p class="signature__meta">Public reading room · Sealed MMXXVI</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ cta ============ -->
+<section class="cta-band" aria-labelledby="ctaTitle">
+  <div class="cta-band__aura" aria-hidden="true"></div>
+  <div class="shell cta-band__inner">
+    <div data-reveal>
+      <p class="section-index">03 — Signal</p>
+      <h2 id="ctaTitle" class="display display--md">Reading is not <em>joining.</em></h2>
+    </div>
+    <div class="cta-band__actions" data-reveal style="--d: 90ms">
+      <a class="btn btn--solid" href="join.html">Petition for Membership <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--line" href="beliefs.html">Study the doctrine</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ footer ============ -->
+<footer class="site-footer">
+  <div class="shell footer__top">
+    <a class="brand brand--footer" href="index.html" aria-label="Illuminati — home">
+      <svg class="brand__mark" aria-hidden="true"><use href="#i-emblem"/></svg>
+      <span class="brand__type">
+        <span class="brand__name">Illuminati</span>
+        <span class="brand__tag">Order of the Light</span>
+      </span>
+    </a>
+    <nav class="footer__links" aria-label="Footer">
+      <a href="beliefs.html">Doctrine</a>
+      <a href="archive.html">Archive</a>
+      <a href="join.html">Membership</a>
+      <a href="index.html#voices">Voices</a>
+      <a href="index.html#artifact">Talisman</a>
+      <a href="join.html#faq">Questions</a>
+    </nav>
+  </div>
+  <div class="shell footer__bottom">
+    <p>© <span id="year">2026</span> Illuminatiam — Order of the Light.</p>
+    <p class="footer__legal">An independent study in light, reason, and the long view — built to illuminate what outlasts us.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

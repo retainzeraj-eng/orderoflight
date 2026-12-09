@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ILLUMINATI — Order of the Light</title>
+<meta name="description" content="A futuristic design study: an elite coalition of builders, researchers, and civic leaders. Doctrine, archive, and terms of membership." />
+<meta name="theme-color" content="#04050a" />
+<meta property="og:title" content="ILLUMINATI — Order of the Light" />
+<meta property="og:description" content="The light does not ask permission. Read the doctrine, the archive, and the terms of membership." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/styles.css" />
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("illum-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "ivory" : "obsidian";
+    document.documentElement.setAttribute("data-theme", t);
+    document.documentElement.classList.add("js");
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="scroll-progress" aria-hidden="true"><span id="progressBar"></span></div>
+<div class="veil grain" aria-hidden="true"></div>
+<div class="veil scanlines" aria-hidden="true"></div>
+<canvas id="field" aria-hidden="true"></canvas>
+
+<!-- ============ sprite ============ -->
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-emblem" viewBox="0 0 200 200">
+    <defs>
+      <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" style="stop-color:var(--gold-2)"/><stop offset=".45" style="stop-color:var(--gold)"/><stop offset="1" style="stop-color:var(--gold-3)"/>
+      </linearGradient>
+      <radialGradient id="g-eye" cx=".5" cy=".42" r=".62">
+        <stop offset="0" style="stop-color:var(--gold-2)"/><stop offset=".55" style="stop-color:var(--gold)"/><stop offset="1" style="stop-color:var(--gold-3)"/>
+      </radialGradient>
+    </defs>
+
+    <!-- seal rings -->
+    <circle cx="100" cy="100" r="94" fill="none" stroke="url(#g-gold)" stroke-opacity=".3" stroke-width=".8"/>
+    <circle cx="100" cy="100" r="86" fill="none" stroke="url(#g-gold)" stroke-opacity=".6" stroke-width="1.1" stroke-dasharray="2 7"/>
+    <circle cx="100" cy="100" r="70" fill="none" stroke="url(#g-gold)" stroke-opacity=".16" stroke-width=".8"/>
+
+    <!-- rays of the capstone -->
+    <g stroke="url(#g-gold)" stroke-opacity=".42" stroke-width="1.2" stroke-linecap="round">
+      <path d="M100 42V24"/>
+      <path d="M84 46 76 30"/>
+      <path d="M116 46l8-16"/>
+      <path d="M70 54 58 42"/>
+      <path d="M130 54l12-12"/>
+    </g>
+
+    <!-- ancient pyramid -->
+    <path d="M100 54 176 168H24Z" fill="url(#g-gold)" fill-opacity=".045" stroke="url(#g-gold)" stroke-width="2.2" stroke-linejoin="round"/>
+
+    <!-- floating capstone, brighter than the body -->
+    <path d="M100 54 114 78H86Z" fill="url(#g-gold)" fill-opacity=".24" stroke="url(#g-gold)" stroke-width="1.2" stroke-linejoin="round"/>
+
+    <!-- masonry courses -->
+    <g stroke="url(#g-gold)" stroke-opacity=".4" stroke-width=".9" stroke-linecap="round">
+      <path d="M51 128h98"/>
+      <path d="M39 146h122"/>
+      <path d="M29 160h142"/>
+      <path d="M78 128v18M122 128v18"/>
+      <path d="M64 146v14M136 146v14"/>
+      <path d="M84 160v8M116 160v8"/>
+    </g>
+
+    <!-- eye of the order, carved into the face -->
+    <path d="M70 104Q100 82 130 104Q100 126 70 104Z" fill="url(#g-gold)" fill-opacity=".12" stroke="url(#g-gold)" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M75 103Q100 87 125 103" fill="none" stroke="url(#g-gold)" stroke-opacity=".75" stroke-width=".9"/>
+    <circle cx="100" cy="104" r="11.5" fill="url(#g-eye)"/>
+    <circle cx="100" cy="104" r="5" style="fill:var(--bg)"/>
+    <circle cx="96" cy="99.5" r="1.9" fill="#fff8e0" fill-opacity=".9"/>
+    <g stroke="url(#g-gold)" stroke-opacity=".45" stroke-width=".9" stroke-linecap="round">
+      <path d="M82 118l-2 7"/>
+      <path d="M100 120v8"/>
+      <path d="M118 118l2 7"/>
+    </g>
+
+    <!-- axis marks -->
+    <circle cx="100" cy="13" r="2.2" fill="url(#g-gold)"/>
+    <circle cx="185" cy="100" r="1.8" fill="url(#g-gold)" fill-opacity=".8"/>
+    <circle cx="15" cy="100" r="1.8" fill="url(#g-gold)" fill-opacity=".8"/>
+  </symbol>
+  <symbol id="i-pyramid" viewBox="0 0 48 48">
+    <path d="M24 6 42 40H6Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M24 6v34M24 24 6 40M24 24l18 16" fill="none" stroke="currentColor" stroke-width=".9" stroke-opacity=".55"/>
+  </symbol>
+  <symbol id="i-eye" viewBox="0 0 48 48">
+    <path d="M4 24s7.6-11 20-11 20 11 20 11-7.6 11-20 11S4 24 4 24Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <circle cx="24" cy="24" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <circle cx="24" cy="24" r="2" fill="currentColor"/>
+    <path d="M24 5v5M24 38v5M6 24H2M46 24h-4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-light" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <path d="M24 3v7M24 38v7M3 24h7M38 24h7M9.2 9.2l5 5M33.8 33.8l5 5M38.8 9.2l-5 5M14.2 33.8l-5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-circle" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <circle cx="24" cy="24" r="12.5" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity=".6" stroke-dasharray="3 4"/>
+    <circle cx="24" cy="24" r="3.2" fill="currentColor"/>
+    <path d="M24 5v6M24 37v6" stroke="currentColor" stroke-width="1" stroke-opacity=".6"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24">
+    <path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24">
+    <path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.3 8.3 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<!-- ============ header ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="shell header__inner">
+    <a class="brand" href="index.html" aria-label="Illuminati — home">
+      <svg class="brand__mark" aria-hidden="true"><use href="#i-emblem"/></svg>
+      <span class="brand__type">
+        <span class="brand__name">Illuminati</span>
+        <span class="brand__tag">Order of the Light</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" id="siteNav" aria-label="Primary">
+      <ul class="nav-list">
+        <li><a href="index.html#premise">The Order</a></li>
+        <li class="has-menu">
+          <button class="menu-trigger" aria-expanded="false" aria-controls="menu-doctrine">Doctrine <span class="caret" aria-hidden="true"></span></button>
+          <ul class="menu" id="menu-doctrine">
+            <li><a href="beliefs.html#pillars"><span>The Four Pillars</span><small>Symbols &amp; meaning</small></a></li>
+            <li><a href="beliefs.html#tenets"><span>The Tenets</span><small>Four working principles</small></a></li>
+            <li><a href="beliefs.html#symbols"><span>Marks of the Order</span><small>Pyramid · Eye · Light · Circle</small></a></li>
+            <li><a href="archive.html#testament"><span>The Testament</span><small>Founding documents</small></a></li>
+          </ul>
+        </li>
+        <li class="has-menu">
+          <button class="menu-trigger" aria-expanded="false" aria-controls="menu-archive">Archive <span class="caret" aria-hidden="true"></span></button>
+          <ul class="menu" id="menu-archive">
+            <li><a href="archive.html"><span>Dispatches</span><small>Essays, lectures, records</small></a></li>
+            <li><a href="archive.html#testament"><span>The Testament</span><small>Founding documents</small></a></li>
+            <li><a href="index.html#artifact"><span>The Talisman</span><small>Objects of the order</small></a></li>
+          </ul>
+        </li>
+        <li><a href="index.html#voices">Voices</a></li>
+        <li><a href="join.html">Contact</a></li>
+      </ul>
+      <a class="btn btn--ghost nav-cta" href="join.html">Request Access</a>
+    </nav>
+
+    <div class="header__tools">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to ivory theme" title="Ivory theme">
+        <svg class="i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        <svg class="i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">
+        <span class="nav-toggle__bars" aria-hidden="true"><i></i><i></i></span>
+        <span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ hero ============ -->
+  <section class="hero" id="top" aria-labelledby="heroTitle">
+    <div class="hero__aura" aria-hidden="true"></div>
+    <div class="shell hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Established MDCCLXXVI · Reconstituted MMXXVI</p>
+        <h1 id="heroTitle" class="display">
+          The light does not<br />
+          <em>ask permission.</em>
+        </h1>
+        <p class="lede">
+          A private coalition of founders, researchers, and civic leaders who hold a single
+          conviction: the next chapter of the human project will be written by those who build it.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--solid" href="beliefs.html">Read the Doctrine <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--line" href="join.html">Petition for Membership</a>
+        </div>
+
+        <dl class="stats" aria-label="The order in numbers">
+          <div class="stat"><dt>Nations</dt><dd><span data-count="128">0</span></dd></div>
+          <div class="stat"><dt>Councils</dt><dd><span data-count="9">0</span></dd></div>
+          <div class="stat"><dt>Aligned</dt><dd><span data-count="2.4" data-decimals="1">0</span><span class="stat__suffix">M</span></dd></div>
+          <div class="stat"><dt>Years</dt><dd><span data-count="250">0</span></dd></div>
+        </dl>
+      </div>
+
+      <div class="hero__mark" id="heroMark" aria-hidden="true">
+        <div class="halo"></div>
+        <div class="ring ring--a"></div>
+        <div class="ring ring--b"></div>
+        <div class="ring ring--c"></div>
+        <svg class="emblem" id="heroEmblem" viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="heroGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" style="stop-color:var(--gold-2)"/><stop offset=".45" style="stop-color:var(--gold)"/><stop offset="1" style="stop-color:var(--gold-3)"/>
+            </linearGradient>
+            <radialGradient id="heroEyeGold" cx=".5" cy=".42" r=".62">
+              <stop offset="0" style="stop-color:var(--gold-2)"/><stop offset=".55" style="stop-color:var(--gold)"/><stop offset="1" style="stop-color:var(--gold-3)"/>
+            </radialGradient>
+          </defs>
+          <circle cx="100" cy="100" r="94" fill="none" stroke="url(#heroGold)" stroke-opacity=".3" stroke-width=".8"/>
+          <circle cx="100" cy="100" r="86" fill="none" stroke="url(#heroGold)" stroke-opacity=".6" stroke-width="1.1" stroke-dasharray="2 7"/>
+          <circle cx="100" cy="100" r="70" fill="none" stroke="url(#heroGold)" stroke-opacity=".16" stroke-width=".8"/>
+          <g stroke="url(#heroGold)" stroke-opacity=".42" stroke-width="1.2" stroke-linecap="round">
+            <path d="M100 42V24"/><path d="M84 46 76 30"/><path d="M116 46l8-16"/><path d="M70 54 58 42"/><path d="M130 54l12-12"/>
+          </g>
+          <path d="M100 54 176 168H24Z" fill="url(#heroGold)" fill-opacity=".045" stroke="url(#heroGold)" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M100 54 114 78H86Z" fill="url(#heroGold)" fill-opacity=".24" stroke="url(#heroGold)" stroke-width="1.2" stroke-linejoin="round"/>
+          <g stroke="url(#heroGold)" stroke-opacity=".4" stroke-width=".9" stroke-linecap="round">
+            <path d="M51 128h98"/><path d="M39 146h122"/><path d="M29 160h142"/>
+            <path d="M78 128v18M122 128v18"/><path d="M64 146v14M136 146v14"/><path d="M84 160v8M116 160v8"/>
+          </g>
+          <path d="M70 104Q100 82 130 104Q100 126 70 104Z" fill="url(#heroGold)" fill-opacity=".12" stroke="url(#heroGold)" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M75 103Q100 87 125 103" fill="none" stroke="url(#heroGold)" stroke-opacity=".75" stroke-width=".9"/>
+          <g id="heroEye">
+            <circle cx="100" cy="104" r="11.5" fill="url(#heroEyeGold)"/>
+            <circle cx="100" cy="104" r="5" style="fill:var(--bg)"/>
+            <circle cx="96" cy="99.5" r="1.9" fill="#fff8e0" fill-opacity=".9"/>
+          </g>
+          <g stroke="url(#heroGold)" stroke-opacity=".45" stroke-width=".9" stroke-linecap="round">
+            <path d="M82 118l-2 7"/><path d="M100 120v8"/><path d="M118 118l2 7"/>
+          </g>
+          <circle cx="100" cy="13" r="2.2" fill="url(#heroGold)"/>
+          <circle cx="185" cy="100" r="1.8" fill="url(#heroGold)" fill-opacity=".8"/>
+          <circle cx="15" cy="100" r="1.8" fill="url(#heroGold)" fill-opacity=".8"/>
+        </svg>
+        <span class="mark__label mark__label--tl">NODE · GLOBAL</span>
+        <span class="mark__label mark__label--tr">SIGNAL · STABLE</span>
+        <span class="mark__label mark__label--bl">CLEARANCE · PUBLIC</span>
+        <span class="mark__label mark__label--br">EST · 1776</span>
+      </div>
+    </div>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>Abundance</span><span aria-hidden="true">✦</span>
+        <span>Reason</span><span aria-hidden="true">✦</span>
+        <span>Continuity</span><span aria-hidden="true">✦</span>
+        <span>Sovereignty</span><span aria-hidden="true">✦</span>
+        <span>Abundance</span><span aria-hidden="true">✦</span>
+        <span>Reason</span><span aria-hidden="true">✦</span>
+        <span>Continuity</span><span aria-hidden="true">✦</span>
+        <span>Sovereignty</span><span aria-hidden="true">✦</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ premise ============ -->
+  <section class="section premise" id="premise" aria-labelledby="premiseTitle">
+    <div class="shell grid-2">
+      <div class="premise__aside" data-reveal>
+        <p class="section-index">01 — The Premise</p>
+        <h2 id="premiseTitle" class="display display--md">A quiet alliance,<br /><em>hiding in plain sight.</em></h2>
+      </div>
+      <div class="premise__body" data-reveal style="--d: 90ms">
+        <p class="lede lede--tight">
+          We are not a myth and we are not a conspiracy. We are an affiliation of people who
+          already shape the world — and who prefer to do it without applause.
+        </p>
+        <p>
+          Our members sit in laboratories, boardrooms, ministries, and studios. What binds them is
+          not a bloodline or a ritual, but a shared operating principle: that capability is a debt
+          owed to the future. We pool capital, access, and knowledge so that the few may build for
+          the many.
+        </p>
+        <p>
+          The Order moves slowly on purpose. Ideas are tested across decades, not quarters. The
+          work is invisible until it becomes inevitable.
+        </p>
+        <div class="signature">
+          <span class="signature__line" aria-hidden="true"></span>
+          <div>
+            <p class="signature__name">The Ascendant Council</p>
+            <p class="signature__meta">Ninth Chamber · Sealed MMXXVI</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ pillars ============ -->
+  <section class="section beliefs" id="beliefs" aria-labelledby="beliefsTitle">
+    <div class="shell">
+      <header class="section-head section-head--split" data-reveal>
+        <div>
+          <p class="section-index">02 — Doctrine</p>
+          <h2 id="beliefsTitle" class="display display--md">Our core <em>pillars</em></h2>
+        </div>
+        <p class="section-sub">Four marks carry the whole of the teaching. Everything else is commentary.</p>
+      </header>
+
+      <div class="cards">
+        <article class="card" data-reveal style="--d: 0ms">
+          <div class="card__glyph"><svg aria-hidden="true"><use href="#i-pyramid"/></svg></div>
+          <p class="card__num">I</p>
+          <h3>The Pyramid</h3>
+          <p>Capital is not a sin and not a god. It is a lever. Hoarded, it rusts; deployed with intent, it lifts entire generations out of want.</p>
+          <a class="link" href="beliefs.html#pyramid">On abundance <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+
+        <article class="card" data-reveal style="--d: 80ms">
+          <div class="card__glyph"><svg aria-hidden="true"><use href="#i-eye"/></svg></div>
+          <p class="card__num">II</p>
+          <h3>The Eye</h3>
+          <p>Nothing flourishes unattended. The Order watches quietly, measures honestly, and intervenes only where the outcome justifies the cost.</p>
+          <a class="link" href="beliefs.html#eye">On vigilance <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+
+        <article class="card" data-reveal style="--d: 160ms">
+          <div class="card__glyph"><svg aria-hidden="true"><use href="#i-light"/></svg></div>
+          <p class="card__num">III</p>
+          <h3>The Light</h3>
+          <p>Reason is the only compass that survives the dark. Every faith, in its own language, is reaching for the same illumination.</p>
+          <a class="link" href="beliefs.html#light">On clarity <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+
+        <article class="card" data-reveal style="--d: 240ms">
+          <div class="card__glyph"><svg aria-hidden="true"><use href="#i-circle"/></svg></div>
+          <p class="card__num">IV</p>
+          <h3>The Circle</h3>
+          <p>Every member is one gear in a mechanism without an end. What you set in motion outlives you; act as though it will be audited by history.</p>
+          <a class="link" href="beliefs.html#circle">On continuity <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ artifact ============ -->
+  <section class="section artifact" id="artifact" aria-labelledby="artifactTitle">
+    <div class="shell artifact__grid">
+      <div class="artifact__visual" data-reveal>
+        <div class="seal">
+          <svg class="seal__svg" viewBox="0 0 240 240" aria-hidden="true">
+            <circle cx="120" cy="120" r="112" fill="none" stroke="url(#sealGold)" stroke-opacity=".5"/>
+            <circle cx="120" cy="120" r="104" fill="none" stroke="url(#sealGold)" stroke-opacity=".3" stroke-dasharray="1 6"/>
+            <circle cx="120" cy="120" r="78" fill="none" stroke="url(#sealGold)" stroke-opacity=".45"/>
+            <path d="M120 40 186 160H54Z" fill="none" stroke="url(#sealGold)" stroke-width="2"/>
+            <ellipse cx="120" cy="128" rx="30" ry="16" fill="none" stroke="url(#sealGold)" stroke-width="1.4"/>
+            <circle cx="120" cy="128" r="7" fill="url(#sealGold)"/>
+            <circle cx="120" cy="128" r="2.4" style="fill:var(--bg)"/>
+            <defs>
+              <linearGradient id="sealGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" style="stop-color:var(--gold-2)"/><stop offset=".5" style="stop-color:var(--gold)"/><stop offset="1" style="stop-color:var(--gold-3)"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="seal__shine" aria-hidden="true"></div>
+        </div>
+        <p class="artifact__caption">Talisman Token · serial 0009-A · cast in gilded brass</p>
+      </div>
+
+      <div class="artifact__copy" data-reveal style="--d: 120ms">
+        <p class="section-index">03 — Objects</p>
+        <h2 id="artifactTitle" class="display display--md">The <em>Talisman</em></h2>
+        <p class="lede lede--tight">
+          A token is not a trinket. It is a commitment made wearable — proof to the bearer, and to
+          anyone who recognises it, that its owner has chosen the long view.
+        </p>
+        <ul class="spec-list">
+          <li><span>Material</span><span>Gilded brass, black enamel</span></li>
+          <li><span>Mint</span><span>Ninth Chamber, limited series</span></li>
+          <li><span>Meaning</span><span>Abundance · vigilance · clarity</span></li>
+        </ul>
+        <div class="artifact__actions">
+          <a class="btn btn--solid" href="join.html">Request the Token <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--line" href="index.html#voices">Bearer accounts</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ voices ============ -->
+  <section class="section voices" id="voices" aria-labelledby="voicesTitle">
+    <div class="shell">
+      <header class="section-head section-head--split" data-reveal>
+        <div>
+          <p class="section-index">04 — Voices</p>
+          <h2 id="voicesTitle" class="display display--md">People of <em>Illuminatiam</em></h2>
+        </div>
+        <p class="section-sub">Accounts from members who agreed to be named by initial only. Statements are illustrative of the study.</p>
+      </header>
+
+      <div class="slider" id="slider" data-reveal>
+        <div class="slider__viewport">
+          <ul class="slider__track" id="sliderTrack" role="list">
+            <li class="slide">
+              <blockquote>
+                <p>“I spent a decade building things nobody asked for. The Order taught me to ask better questions first. Now the work outlives the quarter.”</p>
+                <footer><span class="avatar" aria-hidden="true">A.R.</span><div><cite>Amethyst R.</cite><span>Member since 2019 · Sciences</span></div></footer>
+              </blockquote>
+            </li>
+            <li class="slide">
+              <blockquote>
+                <p>“The first thing they gave me was not money or access. It was a room of people who had already survived the thing I was afraid of.”</p>
+                <footer><span class="avatar" aria-hidden="true">R.K.</span><div><cite>Rizwan K.</cite><span>Member since 2021 · Industry</span></div></footer>
+              </blockquote>
+            </li>
+            <li class="slide">
+              <blockquote>
+                <p>“There is a particular relief in discovering that your conscience was never the odd one out. It simply lacked a quorum.”</p>
+                <footer><span class="avatar" aria-hidden="true">T.R.</span><div><cite>Tony R.</cite><span>Member since 2017 · Media</span></div></footer>
+              </blockquote>
+            </li>
+            <li class="slide">
+              <blockquote>
+                <p>“I joined for the network and stayed for the accountability. Someone is always watching the numbers — including mine.”</p>
+                <footer><span class="avatar" aria-hidden="true">V.G.</span><div><cite>V. G.</cite><span>Member since 2022 · Finance</span></div></footer>
+              </blockquote>
+            </li>
+            <li class="slide">
+              <blockquote>
+                <p>“They never promised me certainty. They promised me that the decision would matter, and that I would not make it alone.”</p>
+                <footer><span class="avatar" aria-hidden="true">C.H.</span><div><cite>Collin H.</cite><span>Member since 2020 · Education</span></div></footer>
+              </blockquote>
+            </li>
+            <li class="slide">
+              <blockquote>
+                <p>“The teaching is embarrassingly simple: leave the world better funded for the people who come next. Living up to it is the hard part.”</p>
+                <footer><span class="avatar" aria-hidden="true">H.D.</span><div><cite>Hanna D.</cite><span>Member since 2023 · Design</span></div></footer>
+              </blockquote>
+            </li>
+          </ul>
+        </div>
+
+        <div class="slider__controls">
+          <button class="slider__btn" id="prevSlide" aria-label="Previous account">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="dots" id="sliderDots" role="tablist" aria-label="Choose an account"></div>
+          <button class="slider__btn" id="nextSlide" aria-label="Next account">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ dispatches preview ============ -->
+  <section class="section dispatches" id="dispatches" aria-labelledby="dispatchTitle">
+    <div class="shell">
+      <header class="section-head section-head--split" data-reveal>
+        <div>
+          <p class="section-index">05 — Archive</p>
+          <h2 id="dispatchTitle" class="display display--md">Recent <em>dispatches</em></h2>
+        </div>
+        <a class="link" href="archive.html">Open the archive <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </header>
+      <div class="dispatch-grid">
+        <a class="dispatch" href="archive.html" data-reveal>
+          <span class="dispatch__tag">Essay</span>
+          <h3>The Pendulum of Power</h3>
+          <p>Why every centralised age is followed by a distributed one, and how to position yourself on the correct side of the swing.</p>
+          <span class="dispatch__meta">MMXXVI · 12 min read</span>
+        </a>
+        <a class="dispatch" href="archive.html" data-reveal style="--d: 80ms">
+          <span class="dispatch__tag">Lecture</span>
+          <h3>Capital as Infrastructure</h3>
+          <p>Money behaves like roads: it determines where everything else is allowed to go. A case for treating it as public works.</p>
+          <span class="dispatch__meta">MMXXV · 28 min</span>
+        </a>
+        <a class="dispatch" href="archive.html" data-reveal style="--d: 160ms">
+          <span class="dispatch__tag">Record</span>
+          <h3>The Globalist Agenda</h3>
+          <p>An honest accounting of what coordination across borders has actually delivered, and what it has quietly cost.</p>
+          <span class="dispatch__meta">MMXXV · 9 min read</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ transmission / youtube ============ -->
+  <section class="section transmission" id="transmission" aria-labelledby="transmissionTitle">
+    <div class="shell">
+      <header class="section-head section-head--split" data-reveal>
+        <div>
+          <p class="section-index">06 — Transmission</p>
+          <h2 id="transmissionTitle" class="display display--md">Summon a <em>transmission.</em></h2>
+        </div>
+        <p class="section-sub">Paste a YouTube link to open it in the reading room. Nothing loads until you ask; the player uses YouTube's privacy-enhanced domain.</p>
+      </header>
+
+      <div class="transmission__grid">
+        <form class="yt-form" id="ytForm" data-reveal novalidate>
+          <label for="ytUrl">YouTube link</label>
+          <div class="yt-form__row">
+            <input id="ytUrl" name="ytUrl" type="url" inputmode="url" autocomplete="off" spellcheck="false"
+                   placeholder="https://www.youtube.com/watch?v=…" aria-describedby="ytHelp ytError" />
+            <button class="btn btn--solid" type="submit">Open <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+          <p class="field__error" id="ytError" role="alert"></p>
+          <p class="yt-form__help" id="ytHelp">Works with youtube.com/watch, youtu.be, /shorts, /live and /embed links. Your last link is remembered on this device.</p>
+        </form>
+
+        <div class="yt-stage" id="ytStage" hidden>
+          <div class="yt-stage__frame">
+            <iframe id="ytFrame" title="YouTube video player" loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <div class="yt-stage__meta">
+            <span id="ytLabel">Ready</span>
+            <button class="btn btn--line" type="button" id="ytClear">Clear</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ cta ============ -->
+<section class="cta-band" aria-labelledby="ctaTitle">
+  <div class="cta-band__aura" aria-hidden="true"></div>
+  <div class="shell cta-band__inner">
+    <div data-reveal>
+      <p class="section-index">07 — Signal</p>
+      <h2 id="ctaTitle" class="display display--md">Send a signal <em>into the dark.</em></h2>
+    </div>
+    <div class="cta-band__actions" data-reveal style="--d: 90ms">
+      <a class="btn btn--solid" href="join.html">Petition for Membership <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--line" href="beliefs.html">Study the doctrine</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ footer ============ -->
+<footer class="site-footer">
+  <div class="shell footer__top">
+    <a class="brand brand--footer" href="index.html" aria-label="Illuminati — home">
+      <svg class="brand__mark" aria-hidden="true"><use href="#i-emblem"/></svg>
+      <span class="brand__type">
+        <span class="brand__name">Illuminati</span>
+        <span class="brand__tag">Order of the Light</span>
+      </span>
+    </a>
+    <nav class="footer__links" aria-label="Footer">
+      <a href="beliefs.html">Doctrine</a>
+      <a href="archive.html">Archive</a>
+      <a href="join.html">Membership</a>
+      <a href="index.html#voices">Voices</a>
+      <a href="index.html#artifact">Talisman</a>
+      <a href="join.html#faq">Questions</a>
+    </nav>
+  </div>
+  <div class="shell footer__bottom">
+    <p>© <span id="year">2026</span> Illuminatiam — Order of the Light.</p>
+    <p class="footer__legal">An independent study in light, reason, and the long view — built to illuminate what outlasts us.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
